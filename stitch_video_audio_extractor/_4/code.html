@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>设置 - 视频转音频</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#42e355",
+                    "on-primary-fixed": "#001a41",
+                    "surface-container-low": "#1b1b1d",
+                    "inverse-on-surface": "#303032",
+                    "secondary-fixed-dim": "#c2c1ff",
+                    "on-primary-container": "#00285c",
+                    "on-secondary-fixed": "#0c006b",
+                    "primary-fixed-dim": "#adc6ff",
+                    "error": "#ffb4ab",
+                    "surface-tint": "#adc6ff",
+                    "surface-container-lowest": "#0e0e10",
+                    "on-tertiary": "#00390a",
+                    "secondary-container": "#3630bf",
+                    "background": "#131315",
+                    "primary-fixed": "#d8e2ff",
+                    "surface-dim": "#131315",
+                    "surface-container-highest": "#353437",
+                    "surface-bright": "#39393b",
+                    "on-tertiary-fixed-variant": "#005313",
+                    "on-surface-variant": "#c1c6d7",
+                    "on-secondary-container": "#b1b1ff",
+                    "on-tertiary-fixed": "#002204",
+                    "on-tertiary-container": "#003208",
+                    "on-error-container": "#ffdad6",
+                    "surface-variant": "#353437",
+                    "primary-container": "#4b8eff",
+                    "error-container": "#93000a",
+                    "secondary-fixed": "#e2dfff",
+                    "primary": "#adc6ff",
+                    "on-background": "#e4e2e4",
+                    "tertiary-container": "#00a82f",
+                    "tertiary-fixed-dim": "#42e355",
+                    "on-surface": "#e4e2e4",
+                    "surface": "#131315",
+                    "on-secondary-fixed-variant": "#332dbc",
+                    "outline-variant": "#414755",
+                    "inverse-primary": "#005bc1",
+                    "secondary": "#c2c1ff",
+                    "outline": "#8b90a0",
+                    "on-secondary": "#1800a7",
+                    "surface-container-high": "#2a2a2c",
+                    "on-primary-fixed-variant": "#004493",
+                    "on-error": "#690005",
+                    "inverse-surface": "#e4e2e4",
+                    "surface-container": "#1f1f21",
+                    "tertiary-fixed": "#70ff76",
+                    "on-primary": "#002e69"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "24px",
+                    "gutter": "12px",
+                    "stack-sm": "8px",
+                    "margin-main": "20px",
+                    "unit": "4px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "display": ["Inter"],
+                    "subhead": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "mono-data": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline": ["Inter"]
+            },
+            "fontSize": {
+                    "display": ["34px", {"lineHeight": "41px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "subhead": ["17px", {"lineHeight": "22px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "mono-data": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                    "body-sm": ["15px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["17px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        background-color: #000000;
+        color: #e4e2e4;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .glass-card {
+        background: rgba(28, 28, 30, 0.8);
+        backdrop-filter: blur(10px);
+        border: 0.5px solid rgba(255, 255, 255, 0.1);
+      }
+      .custom-switch:checked {
+        background-color: #4b8eff;
+      }
+      .custom-switch:checked::after {
+        transform: translateX(1.25rem);
+      }
+      .custom-switch {
+        appearance: none;
+        width: 2.75rem;
+        height: 1.5rem;
+        background-color: #353437;
+        border-radius: 9999px;
+        position: relative;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+      .custom-switch::after {
+        content: '';
+        position: absolute;
+        top: 0.125rem;
+        left: 0.125rem;
+        width: 1.25rem;
+        height: 1.25rem;
+        background-color: white;
+        border-radius: 9999px;
+        transition: transform 0.2s;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-lg text-on-surface">
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full z-50 bg-black/90 backdrop-blur-md border-b border-zinc-800 flex justify-between items-center h-14 px-5">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-blue-500 hover:opacity-80 transition-opacity cursor-pointer" data-icon="arrow_back">arrow_back</span>
+<h1 class="font-sans antialiased text-base font-semibold text-white tracking-tight">设置</h1>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-blue-500 hover:opacity-80 transition-opacity cursor-pointer" data-icon="done">done</span>
+</div>
+</header>
+<main class="px-margin-main py-stack-lg max-w-2xl mx-auto space-y-stack-lg pb-32">
+<!-- Audio Conversion Settings Group -->
+<section class="space-y-stack-sm">
+<h2 class="text-label-caps font-label-caps text-outline px-unit uppercase">转换首选项</h2>
+<div class="glass-card rounded-xl overflow-hidden divide-y divide-zinc-800">
+<!-- Segmented Control for Default Format -->
+<div class="p-stack-md flex items-center justify-between">
+<div>
+<p class="font-subhead text-subhead">默认格式</p>
+<p class="text-mono-data font-mono-data text-outline">选择输出音频文件的编码格式</p>
+</div>
+<div class="flex p-1 bg-surface-container-lowest rounded-lg">
+<button class="px-4 py-1.5 rounded-md text-mono-data font-mono-data bg-primary-container text-on-primary-container shadow-sm transition-all">AAC</button>
+<button class="px-4 py-1.5 rounded-md text-mono-data font-mono-data text-zinc-400 hover:text-white transition-all">MP3</button>
+</div>
+</div>
+<!-- Dropdown for Audio Quality -->
+<div class="p-stack-md flex items-center justify-between">
+<div>
+<p class="font-subhead text-subhead">音频质量</p>
+<p class="text-mono-data font-mono-data text-outline">比特率越高音质越好，文件越大</p>
+</div>
+<div class="relative inline-block">
+<select class="appearance-none bg-surface-container-low text-on-surface border-none rounded-lg px-4 pr-10 py-2 text-mono-data font-mono-data focus:ring-1 focus:ring-primary-container">
+<option>320kbps (极高)</option>
+<option selected="">256kbps (高)</option>
+<option>192kbps (中)</option>
+<option>128kbps (标准)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-zinc-500 text-sm" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<!-- Dropdown for Sample Rate -->
+<div class="p-stack-md flex items-center justify-between">
+<div>
+<p class="font-subhead text-subhead">采样率</p>
+<p class="text-mono-data font-mono-data text-outline">标准音频采样频率选择</p>
+</div>
+<div class="relative inline-block">
+<select class="appearance-none bg-surface-container-low text-on-surface border-none rounded-lg px-4 pr-10 py-2 text-mono-data font-mono-data focus:ring-1 focus:ring-primary-container">
+<option selected="">48000 Hz</option>
+<option>44100 Hz</option>
+<option>32000 Hz</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-zinc-500 text-sm" data-icon="unfold_more">unfold_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Automation & Management Group -->
+<section class="space-y-stack-sm">
+<h2 class="text-label-caps font-label-caps text-outline px-unit uppercase">自动化管理</h2>
+<div class="glass-card rounded-xl overflow-hidden divide-y divide-zinc-800">
+<!-- Switch for Auto Download -->
+<div class="p-stack-md flex items-center justify-between">
+<div class="flex items-center gap-stack-md">
+<div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400">
+<span class="material-symbols-outlined" data-icon="cloud_download">cloud_download</span>
+</div>
+<div>
+<p class="font-subhead text-subhead">自动下载</p>
+<p class="text-mono-data font-mono-data text-outline">转换完成后立即保存到系统相册</p>
+</div>
+</div>
+<input checked="" class="custom-switch" type="checkbox"/>
+</div>
+<!-- Switch for Delete Source -->
+<div class="p-stack-md flex items-center justify-between">
+<div class="flex items-center gap-stack-md">
+<div class="w-10 h-10 rounded-full bg-error-container/10 flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="auto_delete">auto_delete</span>
+</div>
+<div>
+<p class="font-subhead text-subhead">删除源文件</p>
+<p class="text-mono-data font-mono-data text-outline">成功转换后自动移除原始视频</p>
+</div>
+</div>
+<input class="custom-switch" type="checkbox"/>
+</div>
+</div>
+</section>
+<!-- Storage Info Card (Bento Style) -->
+<section class="grid grid-cols-2 gap-stack-md">
+<div class="glass-card p-stack-md rounded-xl flex flex-col justify-between h-32">
+<span class="material-symbols-outlined text-tertiary" data-icon="storage" data-weight="fill">storage</span>
+<div>
+<p class="text-mono-data font-mono-data text-outline">已用空间</p>
+<p class="font-subhead text-subhead">1.2 GB</p>
+</div>
+</div>
+<div class="glass-card p-stack-md rounded-xl flex flex-col justify-between h-32">
+<span class="material-symbols-outlined text-secondary" data-icon="history">history</span>
+<div>
+<p class="text-mono-data font-mono-data text-outline">转换历史</p>
+<p class="font-subhead text-subhead">128 个文件</p>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="glass-card rounded-xl overflow-hidden divide-y divide-zinc-800">
+<button class="w-full p-stack-md flex items-center justify-between active:bg-white/5 transition-colors">
+<span class="font-subhead text-subhead">清除缓存</span>
+<span class="text-mono-data font-mono-data text-outline">24.5 MB</span>
+</button>
+<button class="w-full p-stack-md flex items-center justify-between active:bg-white/5 transition-colors">
+<span class="font-subhead text-subhead">隐私政策</span>
+<span class="material-symbols-outlined text-zinc-600" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full p-stack-md flex items-center justify-between active:bg-white/5 transition-colors">
+<span class="font-subhead text-subhead">版本</span>
+<span class="text-mono-data font-mono-data text-outline">v2.4.0</span>
+</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-black/90 backdrop-blur-md border-t border-zinc-800 flex justify-around items-center h-16 px-2">
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="transform">transform</span>
+<span class="text-[10px] font-medium tracking-wide">转换</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="library_music">library_music</span>
+<span class="text-[10px] font-medium tracking-wide">媒体库</span>
+</a>
+<a class="flex flex-col items-center justify-center text-blue-500 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="construction" style="font-variation-settings: 'FILL' 1;">construction</span>
+<span class="text-[10px] font-medium tracking-wide">工具</span>
+</a>
+</nav>
+</body></html>

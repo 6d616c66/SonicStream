@@ -1,0 +1,150 @@
+/* Tab Bar */
+"tab.convert" = "转换";
+"tab.library" = "音频库";
+"tab.settings" = "设置";
+
+/* Language */
+"settings.language" = "语言";
+
+/* Audio Converter Page */
+"converter.title" = "转换";
+"converter.todayStats" = "今日转换";
+"converter.storageStats" = "存储占用";
+"converter.recentImports" = "最近导入";
+"converter.viewAll" = "查看全部";
+"converter.addVideo" = "添加视频";
+"converter.supportedFormats" = "支持 MP4, MOV, AVI 等格式";
+"converter.files" = "文件";
+"converter.selectVideo" = "选择视频";
+"converter.fromPhotos" = "从相册选择";
+"converter.fromFiles" = "从文件选择";
+"converter.cancel" = "取消";
+"converter.converting" = "转换中";
+"converter.success" = "转换成功";
+"converter.failed" = "转换失败";
+"converter.fileNotFound" = "文件不存在";
+"converter.fileDeleted" = "文件已被删除或移动";
+
+/* Audio Library Page */
+"library.title" = "音频库";
+"library.search" = "搜索音频文件...";
+"library.storage" = "存储";
+"library.converted" = "已转换";
+"library.items" = "个项目";
+"library.empty" = "暂无音频文件";
+"library.tip" = "更高的比特率确保录音棚品质的转换";
+
+/* Sort & Filter */
+"sortFilter.title" = "排序和筛选";
+"sort.dateDesc" = "最新优先";
+"sort.dateAsc" = "最旧优先";
+"sort.nameAsc" = "名称 (A-Z)";
+"sort.nameDesc" = "名称 (Z-A)";
+"sort.sizeDesc" = "最大优先";
+"sort.sizeAsc" = "最小优先";
+"filter.all" = "全部";
+"filter.m4a" = "M4A";
+"filter.mp3" = "MP3";
+"filter.wav" = "WAV";
+
+/* Conversion Progress Page */
+"progress.title" = "视频转音频";
+"progress.status" = "转换进行中";
+"progress.extracting" = "正在提取音频";
+"progress.processing" = "处理中...";
+"progress.remaining" = "剩余";
+"progress.pause" = "暂停";
+"progress.cancel" = "取消";
+"progress.cancelConfirm" = "确定要取消当前转换任务吗？";
+"progress.cancelConversion" = "取消转换";
+"progress.continue" = "继续";
+
+/* Conversion Page */
+"conversion.title" = "视频转音频";
+"conversion.modifyFormat" = "修改格式";
+"conversion.export" = "导出音频";
+"conversion.selectFormat" = "选择格式";
+"conversion.currentSampleRate" = "当前采样率";
+"conversion.bitrate" = "比特率 (CBR)";
+"conversion.targetFormat" = "目标格式";
+"conversion.highRes" = "高分辨率";
+
+/* Audio Enhancement */
+"enhancement.title" = "声音增强";
+"enhancement.gain" = "增益调节 (Gain)";
+"enhancement.eq" = "均衡器预设";
+"enhancement.drc" = "动态范围压缩";
+"enhancement.drcDesc" = "平衡音量峰值，使声音更统一";
+"enhancement.bassBoost" = "低音增强";
+"enhancement.clearVoice" = "清晰人声";
+"enhancement.balanced" = "平衡";
+
+/* Video Player */
+"player.preview" = "预览";
+"player.convertToAudio" = "转换为音频";
+"player.shareVideo" = "分享视频";
+
+/* Settings Page */
+"settings.title" = "设置";
+"settings.conversionPrefs" = "转换首选项";
+"settings.defaultFormat" = "默认格式";
+"settings.audioQuality" = "音频质量";
+"settings.sampleRate" = "采样率";
+"settings.about" = "关于";
+"settings.privacy" = "隐私政策";
+"settings.terms" = "服务条款";
+"settings.version" = "版本";
+"settings.clearCache" = "清除缓存并重置";
+"settings.cacheSize" = "当前缓存大小";
+"settings.cacheCleared" = "缓存已清除";
+"settings.clearRecords" = "清除转换记录";
+"settings.clearRecordsConfirm" = "确定要清除所有转换记录吗？音频库中的文件也将被删除。此操作不可撤销。";
+"settings.recordsCleared" = "转换记录已清除";
+
+/* Privacy Policy Page */
+"privacy.title" = "隐私政策";
+"privacy.navTitle" = "隐私政策";
+"privacy.lastUpdated" = "最后更新：2024年1月";
+"privacy.content1" = "我们非常重视您的个人隐私。本隐私政策旨在向您说明我们如何收集、使用、存储和保护您的个人信息。";
+"privacy.content2" = "【信息收集】我们仅在您主动授权的情况下收集您的音视频文件信息，用于实现视频转音频的核心功能。所有文件均在您的设备本地处理，我们不会将您的文件上传至任何服务器。";
+"privacy.content3" = "【信息使用】收集的信息仅用于：为您提供音视频转换服务、改进产品功能、分析使用情况以提升用户体验。";
+"privacy.content4" = "【信息存储】您的原始文件和转换后的文件均存储在您设备的沙盒环境中。我们采用行业标准的安全措施保护您的数据安全。";
+"privacy.content5" = "【信息共享】未经您的同意，我们不会与任何第三方共享您的个人信息，除非法律法规要求。";
+"privacy.content6" = "【cookies】本应用不使用任何cookies或类似技术追踪您的行为。";
+"privacy.content7" = "【儿童隐私】我们不会故意收集未成年人的个人信息。";
+"privacy.content8" = "【第三方服务】本应用可能包含指向第三方服务的链接，我们不对第三方服务的隐私行为负责。";
+"privacy.content9" = "【政策更新】我们可能会不时更新本隐私政策，更新内容将在应用内公布。";
+"privacy.content10" = "【联系我们】如您对本隐私政策有任何疑问，请通过应用内反馈功能与我们联系。";
+
+/* Terms of Service Page */
+"terms.title" = "服务条款";
+"terms.navTitle" = "服务条款";
+"terms.lastUpdated" = "最后更新：2024年1月";
+"terms.content1" = "欢迎使用本应用。请在开始使用前仔细阅读以下服务条款。";
+"terms.content2" = "【服务说明】本应用提供视频转音频的转换功能。您理解并同意，我们不对转换结果的适用性做任何保证。";
+"terms.content3" = "【使用规范】您承诺：不得使用本服务进行任何违法活动；不得尝试破解、反向工程或修改本应用；不得将本服务用于任何商业目的（个人非营利使用）。";
+"terms.content4" = "【知识产权】本应用及其内容的所有知识产权归我们所有。您仅被授予有限的使用权。";
+"terms.content5" = "【用户内容】您保留对您通过本应用处理的原始文件的所有权。我们不会声称对您处理的文件拥有任何权利。";
+"terms.content6" = "【免责声明】在适用法律允许的最大范围内，我们不对任何直接或间接的损失负责，包括但不限于：利润损失、数据丢失、业务中断等。";
+"terms.content7" = "【服务变更】我们保留随时修改或中断服务的权利，恕不另行通知。";
+"terms.content8" = "【终止使用】您可随时停止使用本应用。我们可在通知或不使用的情况下终止您对服务的访问。";
+"terms.content9" = "【适用法律】本条款受中华人民共和国法律管辖。如有任何争议，双方应友好协商解决。";
+"terms.content10" = "【联系我们】如您对本条款有任何疑问，请通过应用内反馈功能与我们联系。";
+
+/* Common */
+"common.ok" = "确定";
+"common.cancel" = "取消";
+"common.delete" = "删除";
+"common.deleteConfirm" = "确定要删除此文件吗？此操作不可撤销。";
+"common.share" = "分享";
+"common.play" = "播放";
+"common.error" = "错误";
+"common.success" = "成功";
+"common.processing" = "正在处理";
+"common.applying" = "应用音频增强...";
+"common.exportFailed" = "导出失败";
+
+/* File Info */
+"file.unknown" = "未知文件";
+"file.unknownSize" = "未知大小";
+"file.duration" = "时长";

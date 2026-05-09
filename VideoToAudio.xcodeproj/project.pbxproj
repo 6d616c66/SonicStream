@@ -6,7 +6,14 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		E1A47BCBBFA05E0FDC93174C /* Pods_VideoToAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1B14D6E1F63B274C5B80C26B /* Pods_VideoToAudio.framework */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		1B14D6E1F63B274C5B80C26B /* Pods_VideoToAudio.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_VideoToAudio.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		231ACEDBE42AB32A75C1BC3F /* Pods-VideoToAudio.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-VideoToAudio.release.xcconfig"; path = "Target Support Files/Pods-VideoToAudio/Pods-VideoToAudio.release.xcconfig"; sourceTree = "<group>"; };
+		58E4EC79F2B282B77403CCEE /* Pods-VideoToAudio.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-VideoToAudio.debug.xcconfig"; path = "Target Support Files/Pods-VideoToAudio/Pods-VideoToAudio.debug.xcconfig"; sourceTree = "<group>"; };
 		9D4AEC642FA056FB008A7BF6 /* VideoToAudio.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VideoToAudio.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -36,17 +43,37 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E1A47BCBBFA05E0FDC93174C /* Pods_VideoToAudio.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		171A3A24BED5647C350F71BB /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				1B14D6E1F63B274C5B80C26B /* Pods_VideoToAudio.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		410EF4E4DC4455E687F12E4C /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				58E4EC79F2B282B77403CCEE /* Pods-VideoToAudio.debug.xcconfig */,
+				231ACEDBE42AB32A75C1BC3F /* Pods-VideoToAudio.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
 		9D4AEC5B2FA056FB008A7BF6 = {
 			isa = PBXGroup;
 			children = (
 				9D4AEC662FA056FB008A7BF6 /* VideoToAudio */,
 				9D4AEC652FA056FB008A7BF6 /* Products */,
+				410EF4E4DC4455E687F12E4C /* Pods */,
+				171A3A24BED5647C350F71BB /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -65,9 +92,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 9D4AEC772FA056FE008A7BF6 /* Build configuration list for PBXNativeTarget "VideoToAudio" */;
 			buildPhases = (
+				6E1A0471200C1E059E095813 /* [CP] Check Pods Manifest.lock */,
 				9D4AEC602FA056FB008A7BF6 /* Sources */,
 				9D4AEC612FA056FB008A7BF6 /* Frameworks */,
 				9D4AEC622FA056FB008A7BF6 /* Resources */,
+				C869464BFFD4FA7395911BB9 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -77,8 +106,6 @@
 				9D4AEC662FA056FB008A7BF6 /* VideoToAudio */,
 			);
 			name = VideoToAudio;
-			packageProductDependencies = (
-			);
 			productName = VideoToAudio;
 			productReference = 9D4AEC642FA056FB008A7BF6 /* VideoToAudio.app */;
 			productType = "com.apple.product-type.application";
@@ -104,6 +131,7 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
 			);
 			mainGroup = 9D4AEC5B2FA056FB008A7BF6;
 			minimizedProjectReferenceProxies = 1;
@@ -127,6 +155,52 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		6E1A0471200C1E059E095813 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-VideoToAudio-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		C869464BFFD4FA7395911BB9 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-VideoToAudio/Pods-VideoToAudio-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			inputPaths = (
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-VideoToAudio/Pods-VideoToAudio-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-VideoToAudio/Pods-VideoToAudio-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		9D4AEC602FA056FB008A7BF6 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -140,12 +214,14 @@
 /* Begin XCBuildConfiguration section */
 		9D4AEC782FA056FE008A7BF6 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 58E4EC79F2B282B77403CCEE /* Pods-VideoToAudio.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 3N4PZ742MA;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = VideoToAudio/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -153,6 +229,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -172,12 +249,14 @@
 		};
 		9D4AEC792FA056FE008A7BF6 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 231ACEDBE42AB32A75C1BC3F /* Pods-VideoToAudio.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 3N4PZ742MA;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = VideoToAudio/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -185,6 +264,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

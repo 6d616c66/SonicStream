@@ -1,0 +1,150 @@
+/* Tab Bar */
+"tab.convert" = "CONVERT";
+"tab.library" = "LIBRARY";
+"tab.settings" = "SETTINGS";
+
+/* Language */
+"settings.language" = "Language";
+
+/* Audio Converter Page */
+"converter.title" = "Converter";
+"converter.todayStats" = "Today";
+"converter.storageStats" = "Storage";
+"converter.recentImports" = "Recently Imported";
+"converter.viewAll" = "VIEW ALL";
+"converter.addVideo" = "Add Video";
+"converter.supportedFormats" = "Supports MP4, MOV, AVI formats";
+"converter.files" = "files";
+"converter.selectVideo" = "Select Video";
+"converter.fromPhotos" = "From Photos";
+"converter.fromFiles" = "From Files";
+"converter.cancel" = "Cancel";
+"converter.converting" = "Converting";
+"converter.success" = "Conversion Successful";
+"converter.failed" = "Conversion Failed";
+"converter.fileNotFound" = "File Not Found";
+"converter.fileDeleted" = "File has been deleted or moved";
+
+/* Audio Library Page */
+"library.title" = "Library";
+"library.search" = "Search audio files...";
+"library.storage" = "STORAGE";
+"library.converted" = "CONVERTED";
+"library.items" = "Items";
+"library.empty" = "No Audio Files";
+"library.tip" = "Higher bitrates ensure studio-quality conversion.";
+
+/* Sort & Filter */
+"sortFilter.title" = "Sort & Filter";
+"sort.dateDesc" = "Newest First";
+"sort.dateAsc" = "Oldest First";
+"sort.nameAsc" = "Name (A-Z)";
+"sort.nameDesc" = "Name (Z-A)";
+"sort.sizeDesc" = "Largest First";
+"sort.sizeAsc" = "Smallest First";
+"filter.all" = "All";
+"filter.m4a" = "M4A";
+"filter.mp3" = "MP3";
+"filter.wav" = "WAV";
+
+/* Conversion Progress Page */
+"progress.title" = "Video to Audio";
+"progress.status" = "CONVERSION IN PROGRESS";
+"progress.extracting" = "Extracting Audio";
+"progress.processing" = "Processing...";
+"progress.remaining" = "remaining";
+"progress.pause" = "Pause";
+"progress.cancel" = "Cancel";
+"progress.cancelConfirm" = "Are you sure you want to cancel this conversion?";
+"progress.cancelConversion" = "Cancel Conversion";
+"progress.continue" = "Continue";
+
+/* Conversion Page */
+"conversion.title" = "Video to Audio";
+"conversion.modifyFormat" = "Modify Format";
+"conversion.export" = "Export Audio";
+"conversion.selectFormat" = "Select Format";
+"conversion.currentSampleRate" = "Current Sample Rate";
+"conversion.bitrate" = "Bitrate (CBR)";
+"conversion.targetFormat" = "Target Format";
+"conversion.highRes" = "HIGH RES";
+
+/* Audio Enhancement */
+"enhancement.title" = "Audio Enhancement";
+"enhancement.gain" = "Gain";
+"enhancement.eq" = "EQ Presets";
+"enhancement.drc" = "Dynamic Range Compression";
+"enhancement.drcDesc" = "Balance volume peaks for consistent audio";
+"enhancement.bassBoost" = "Bass Boost";
+"enhancement.clearVoice" = "Clear Voice";
+"enhancement.balanced" = "Balanced";
+
+/* Video Player */
+"player.preview" = "Preview";
+"player.convertToAudio" = "Convert to Audio";
+"player.shareVideo" = "Share Video";
+
+/* Settings Page */
+"settings.title" = "Settings";
+"settings.conversionPrefs" = "CONVERSION PREFERENCES";
+"settings.defaultFormat" = "Default Format";
+"settings.audioQuality" = "Audio Quality";
+"settings.sampleRate" = "SAMPLE RATE";
+"settings.about" = "ABOUT SONICSTREAM";
+"settings.privacy" = "Privacy Policy";
+"settings.terms" = "Terms of Service";
+"settings.version" = "Version";
+"settings.clearCache" = "Clear Cache & Reset";
+"settings.cacheSize" = "Current cache size";
+"settings.cacheCleared" = "Cache cleared";
+"settings.clearRecords" = "Clear Conversion Records";
+"settings.clearRecordsConfirm" = "Are you sure you want to clear all conversion records? Audio files in the library will also be deleted. This action cannot be undone.";
+"settings.recordsCleared" = "Conversion records cleared";
+
+/* Privacy Policy Page */
+"privacy.title" = "Privacy Policy";
+"privacy.navTitle" = "Privacy Policy";
+"privacy.lastUpdated" = "Last updated: January 2024";
+"privacy.content1" = "We highly value your privacy. This Privacy Policy explains how we collect, use, store, and protect your personal information.";
+"privacy.content2" = "【Information Collection】We only collect your audio and video file information when you actively authorize it, to provide the video-to-audio conversion service. All files are processed locally on your device, and we do not upload your files to any servers.";
+"privacy.content3" = "【Information Use】Collected information is only used for: providing audio-video conversion services, improving product features, and analyzing usage to enhance user experience.";
+"privacy.content4" = "【Information Storage】Your original and converted files are stored in the sandbox environment of your device. We use industry-standard security measures to protect your data.";
+"privacy.content5" = "【Information Sharing】We do not share your personal information with any third parties without your consent, unless required by law or regulation.";
+"privacy.content6" = "【Cookies】This app does not use any cookies or similar technologies to track your behavior.";
+"privacy.content7" = "【Children's Privacy】We do not intentionally collect personal information from minors.";
+"privacy.content8" = "【Third-Party Services】This app may contain links to third-party services. We are not responsible for the privacy practices of third parties.";
+"privacy.content9" = "【Policy Updates】We may update this Privacy Policy from time to time. Updates will be announced within the app.";
+"privacy.content10" = "【Contact Us】If you have any questions about this Privacy Policy, please contact us through the feedback feature in the app.";
+
+/* Terms of Service Page */
+"terms.title" = "Terms of Service";
+"terms.navTitle" = "Terms of Service";
+"terms.lastUpdated" = "Last updated: January 2024";
+"terms.content1" = "Welcome to use this app. Please read the following Terms of Service carefully before using.";
+"terms.content2" = "【Service Description】This app provides video-to-audio conversion functionality. You understand and agree that we make no guarantees regarding the applicability of conversion results.";
+"terms.content3" = "【Usage Guidelines】You agree: not to use this service for any illegal activities; not to attempt to hack, reverse engineer, or modify this app; not to use this service for any commercial purposes (personal non-profit use only).";
+"terms.content4" = "【Intellectual Property】All intellectual property rights in this app and its content belong to us. You are only granted limited usage rights.";
+"terms.content5" = "【User Content】You retain ownership of all original files you process through this app. We do not claim any rights to the files you process.";
+"terms.content6" = "【Disclaimer】To the maximum extent permitted by applicable law, we are not liable for any direct or indirect damages, including but not limited to: loss of profits, loss of data, business interruption, etc.";
+"terms.content7" = "【Service Changes】We reserve the right to modify or discontinue the service at any time without prior notice.";
+"terms.content8" = "【Termination】You may stop using this app at any time. We may terminate your access to the service with or without notice.";
+"terms.content9" = "【Applicable Law】These terms are governed by the laws of the People's Republic of China. Any disputes shall be resolved through friendly negotiation.";
+"terms.content10" = "【Contact Us】If you have any questions about these terms, please contact us through the feedback feature in the app.";
+
+/* Common */
+"common.ok" = "OK";
+"common.cancel" = "Cancel";
+"common.delete" = "Delete";
+"common.deleteConfirm" = "Are you sure you want to delete this file? This action cannot be undone.";
+"common.share" = "Share";
+"common.play" = "Play";
+"common.error" = "Error";
+"common.success" = "Success";
+"common.processing" = "Processing";
+"common.applying" = "Applying audio enhancement...";
+"common.exportFailed" = "Export Failed";
+
+/* File Info */
+"file.unknown" = "Unknown File";
+"file.unknownSize" = "Unknown Size";
+"file.duration" = "Duration";

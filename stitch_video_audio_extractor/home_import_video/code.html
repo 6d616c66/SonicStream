@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Converter - SonicStream</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#adc6ff",
+                        "on-surface": "#e4e2e4",
+                        "on-secondary-fixed-variant": "#332dbc",
+                        "on-tertiary-fixed-variant": "#005313",
+                        "on-error": "#690005",
+                        "error": "#ffb4ab",
+                        "surface": "#131315",
+                        "on-secondary": "#1800a7",
+                        "on-primary-fixed-variant": "#004493",
+                        "on-primary-container": "#00285c",
+                        "surface-variant": "#353437",
+                        "inverse-on-surface": "#303032",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#42e355",
+                        "surface-bright": "#39393b",
+                        "on-secondary-fixed": "#0c006b",
+                        "surface-container-high": "#2a2a2c",
+                        "background": "#131315",
+                        "secondary": "#c2c1ff",
+                        "inverse-surface": "#e4e2e4",
+                        "on-background": "#e4e2e4",
+                        "on-surface-variant": "#c1c6d7",
+                        "primary-fixed": "#d8e2ff",
+                        "error-container": "#93000a",
+                        "surface-tint": "#adc6ff",
+                        "surface-container-low": "#1b1b1d",
+                        "secondary-fixed": "#e2dfff",
+                        "tertiary-fixed": "#70ff76",
+                        "primary-container": "#4b8eff",
+                        "surface-container": "#1f1f21",
+                        "secondary-fixed-dim": "#c2c1ff",
+                        "on-secondary-container": "#b1b1ff",
+                        "secondary-container": "#3630bf",
+                        "on-primary-fixed": "#001a41",
+                        "inverse-primary": "#005bc1",
+                        "surface-container-lowest": "#0e0e10",
+                        "tertiary-container": "#00a82f",
+                        "on-tertiary-container": "#003208",
+                        "outline": "#8b90a0",
+                        "surface-dim": "#131315",
+                        "tertiary-fixed-dim": "#42e355",
+                        "on-primary": "#002e69",
+                        "primary-fixed-dim": "#adc6ff",
+                        "outline-variant": "#414755",
+                        "on-tertiary": "#00390a",
+                        "surface-container-highest": "#353437",
+                        "on-tertiary-fixed": "#002204"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "12px",
+                        "stack-md": "16px",
+                        "unit": "4px",
+                        "stack-lg": "24px",
+                        "stack-sm": "8px",
+                        "margin-main": "20px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "display": ["Inter"],
+                        "headline": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "mono-data": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "subhead": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["15px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display": ["34px", {"lineHeight": "41px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "mono-data": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                        "body-lg": ["17px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "subhead": ["17px", {"lineHeight": "22px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            color: #e4e2e4;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(28, 28, 30, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-sm bg-black text-on-surface min-h-screen flex flex-col pb-[84px]">
+<!-- TopAppBar -->
+<header class="bg-black/80 backdrop-blur-md flex justify-between items-center px-5 h-14 w-full z-50 docked full-width top-0 sticky border-b border-white/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-500" data-icon="settings_input_component">settings_input_component</span>
+<h1 class="font-inter font-bold text-xl tracking-tighter text-blue-500">Converter</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-white/10 active:scale-95 transition-transform">
+<img alt="User Profile" class="w-full h-auto" data-alt="close-up portrait of a professional male user in soft studio lighting with a clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCQw87SR005TwQNVN1BjSx1mWQSZxllR2t9bncqrS1iYOEtwLjnph5-j3FvMGSU5of7MuHR_1ce0C-_rG8HqOO66YF6JukG2fvNOSvHpjaxtlyTPC3W_TE-iGrvD5HWoAuX2cQVCThkmUTl-wCCFe4-a0q_zu-zHW7L8hx06bpy7RAQlXM-1DC8xO4fbmq_nlru_iqABou8VsSY1PevsdPKw3d32MU2206JrinUGnJg0panLMPrUHTmYmYwvXmBT_rmJ1OlQ9IW8k"/>
+</div>
+</header>
+<main class="flex-1 px-margin-main pt-stack-lg flex flex-col gap-stack-lg">
+<!-- Hero Section / Add Video Button -->
+<section class="w-full">
+<button class="w-full bg-primary-container h-48 rounded-xl flex flex-col items-center justify-center gap-unit group active:scale-[0.98] transition-all relative overflow-hidden shadow-lg shadow-blue-500/10">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent opacity-50"></div>
+<div class="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center mb-unit z-10">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="add" style="font-variation-settings: 'wght' 600;">add</span>
+</div>
+<span class="font-headline text-headline text-on-primary-container z-10">Add Video</span>
+<span class="font-body-sm text-body-sm text-on-primary-container/70 z-10">Select from Gallery or Files</span>
+</button>
+</section>
+<!-- Recently Imported Section -->
+<section class="flex flex-col gap-stack-md">
+<div class="flex justify-between items-center">
+<h2 class="font-subhead text-subhead text-on-surface">Recently Imported</h2>
+<button class="font-label-caps text-label-caps text-primary uppercase tracking-widest hover:opacity-80">View All</button>
+</div>
+<!-- List of Files -->
+<div class="flex flex-col gap-unit">
+<!-- File Item 1 -->
+<div class="bg-[#1C1C1E] p-stack-sm rounded-lg flex items-center gap-stack-md border border-white/[0.05] active:bg-[#2C2C2E] transition-colors">
+<div class="w-16 h-16 bg-surface-variant rounded flex-shrink-0 overflow-hidden relative">
+<img alt="Video Thumbnail" class="w-full h-full object-cover" data-alt="cinematic shot of neon city lights reflecting on wet asphalt at night with deep blues and purples" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaUW7Y7ctEUPgZSVkQhgrozGFw2WpPedQ65fXBFK8Fr0HpxFjjmB_DuqK0wHluhW04wn37na9DM9PMGBZkjqmh3-s3M43OXwGLt6GgO_ZCrsogXzVvd8g-cBk9nMQNJn6PwOwa-bD0hOtLjjp0ILjXms0-GvTFL7nrb1nc5WuxaZu3D1gD8m-QMGsvPJ_ZNXiWVBY2CPvdh5OLVLaMfj0JAcwOXQRM5VsoEcVclHCct7HgMGnvzfVr6HHnERlqCYAdSEoQcFtzibs"/>
+<div class="absolute bottom-1 right-1 bg-black/60 px-1 rounded">
+<span class="font-mono-data text-[10px] text-white">04:20</span>
+</div>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<span class="font-subhead text-[15px] text-on-surface truncate">VLOG_Tokyo_Night_02.mp4</span>
+<span class="font-mono-data text-on-surface-variant text-[12px]">128.4 MB • 4K HEVC</span>
+</div>
+<div class="flex flex-col items-end gap-unit">
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(173,198,255,0.6)]"></div>
+<span class="font-label-caps text-[10px] text-primary/70 uppercase">Queued</span>
+</div>
+</div>
+<!-- File Item 2 -->
+<div class="bg-[#1C1C1E] p-stack-sm rounded-lg flex items-center gap-stack-md border border-white/[0.05] active:bg-[#2C2C2E] transition-colors">
+<div class="w-16 h-16 bg-surface-variant rounded flex-shrink-0 overflow-hidden relative">
+<img alt="Video Thumbnail" class="w-full h-full object-cover" data-alt="close-up of mountain peak with fresh snow under a clear blue sky in bright daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyXz5xa63AJQE1nOQ_RyZZ3Jmm4TuYw29887vVlZtAz2sOmSzx_qq0bfm0y8-92aDIT2RvtUxeo1YhDLNpKjupBhIAWCZdU1iFFCE5Af6nhAvXLdIosqfYfY6sSUGi-_HmePW7ys2LcN9Hd-aeHe24s4e93hai7Mwv4JXy095H6q1Bc634TOhWpAt2HN7b8ybX0OhwXGjoJJcNT0x6iqGGTnFv3ntxq2EGbmbC5TgEOX2yggZIeQTb_-cEq51A_ZpWOhCcsV7IY5g"/>
+<div class="absolute bottom-1 right-1 bg-black/60 px-1 rounded">
+<span class="font-mono-data text-[10px] text-white">12:15</span>
+</div>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<span class="font-subhead text-[15px] text-on-surface truncate">Interview_Recording_Final.mov</span>
+<span class="font-mono-data text-on-surface-variant text-[12px]">840.2 MB • 1080p</span>
+</div>
+<div class="flex flex-col items-end gap-unit">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="font-label-caps text-[10px] text-tertiary uppercase">Done</span>
+</div>
+</div>
+<!-- File Item 3 -->
+<div class="bg-[#1C1C1E] p-stack-sm rounded-lg flex items-center gap-stack-md border border-white/[0.05] active:bg-[#2C2C2E] transition-colors">
+<div class="w-16 h-16 bg-surface-variant rounded flex-shrink-0 overflow-hidden relative">
+<img alt="Video Thumbnail" class="w-full h-full object-cover" data-alt="abstract artistic visualization of sound waves in electric blue and teal against a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA-GzTDJX61NuLzdP8MWxh-vRiCKIrmrMPK1zJ01nVRAE0uAkBluAXUg-2DwXQUr4K0t1oosia-ukAAfDs2tcMJdl2-zUpSMj2ue2TnGevbeT1vwOIulLsSIqeWowN7E7l6cKCwKnPyYVDxCcm9zGGv33aFVmU-Wio2Os0dNUVTYVzOX9c8C8XnSGILa3v_ulvqhZHHSHFP2Tzu2hxIAUs1Aidi_nKhvcPcj4B3T2JcEQGlqQk2GuYH8t_Ph7vXOz7-AznW4TKSjY"/>
+<div class="absolute bottom-1 right-1 bg-black/60 px-1 rounded">
+<span class="font-mono-data text-[10px] text-white">01:45</span>
+</div>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<span class="font-subhead text-[15px] text-on-surface truncate">Soundtrack_Demo_Loop.mp4</span>
+<span class="font-mono-data text-on-surface-variant text-[12px]">12.5 MB • 720p</span>
+</div>
+<div class="flex flex-col items-end gap-unit">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<span class="font-label-caps text-[10px] text-outline uppercase">Draft</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Bento-ish Grid -->
+<section class="grid grid-cols-2 gap-stack-md mb-stack-lg">
+<div class="bg-surface-container-low p-stack-md rounded-xl border border-white/[0.05]">
+<span class="material-symbols-outlined text-primary mb-unit" data-icon="data_usage">data_usage</span>
+<p class="font-headline text-xl text-on-surface">2.4 GB</p>
+<p class="font-label-caps text-on-surface-variant text-[10px] uppercase">Space Saved</p>
+</div>
+<div class="bg-surface-container-low p-stack-md rounded-xl border border-white/[0.05]">
+<span class="material-symbols-outlined text-tertiary mb-unit" data-icon="check_circle">check_circle</span>
+<p class="font-headline text-xl text-on-surface">148</p>
+<p class="font-label-caps text-on-surface-variant text-[10px] uppercase">Total Files</p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full h-[84px] pb-safe flex justify-around items-center z-50 bg-black/90 backdrop-blur-xl border-t border-zinc-800">
+<!-- Destination: Convert (Active) -->
+<a class="flex flex-col items-center justify-center text-blue-500 fill-current active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="movie_edit" style="font-variation-settings: 'FILL' 1;">movie_edit</span>
+<span class="font-inter text-[10px] font-medium tracking-wide uppercase mt-1">Convert</span>
+</a>
+<!-- Destination: Library -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="library_music">library_music</span>
+<span class="font-inter text-[10px] font-medium tracking-wide uppercase mt-1">Library</span>
+</a>
+<!-- Destination: Settings -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-inter text-[10px] font-medium tracking-wide uppercase mt-1">Settings</span>
+</a>
+</nav>
+</body></html>

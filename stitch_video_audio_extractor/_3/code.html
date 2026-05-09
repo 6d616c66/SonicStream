@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#42e355",
+                    "on-primary-fixed": "#001a41",
+                    "surface-container-low": "#1b1b1d",
+                    "inverse-on-surface": "#303032",
+                    "secondary-fixed-dim": "#c2c1ff",
+                    "on-primary-container": "#00285c",
+                    "on-secondary-fixed": "#0c006b",
+                    "primary-fixed-dim": "#adc6ff",
+                    "error": "#ffb4ab",
+                    "surface-tint": "#adc6ff",
+                    "surface-container-lowest": "#0e0e10",
+                    "on-tertiary": "#00390a",
+                    "secondary-container": "#3630bf",
+                    "background": "#131315",
+                    "primary-fixed": "#d8e2ff",
+                    "surface-dim": "#131315",
+                    "surface-container-highest": "#353437",
+                    "surface-bright": "#39393b",
+                    "on-tertiary-fixed-variant": "#005313",
+                    "on-surface-variant": "#c1c6d7",
+                    "on-secondary-container": "#b1b1ff",
+                    "on-tertiary-fixed": "#002204",
+                    "on-tertiary-container": "#003208",
+                    "on-error-container": "#ffdad6",
+                    "surface-variant": "#353437",
+                    "primary-container": "#4b8eff",
+                    "error-container": "#93000a",
+                    "secondary-fixed": "#e2dfff",
+                    "primary": "#adc6ff",
+                    "on-background": "#e4e2e4",
+                    "tertiary-container": "#00a82f",
+                    "tertiary-fixed-dim": "#42e355",
+                    "on-surface": "#e4e2e4",
+                    "surface": "#131315",
+                    "on-secondary-fixed-variant": "#332dbc",
+                    "outline-variant": "#414755",
+                    "inverse-primary": "#005bc1",
+                    "secondary": "#c2c1ff",
+                    "outline": "#8b90a0",
+                    "on-secondary": "#1800a7",
+                    "surface-container-high": "#2a2a2c",
+                    "on-primary-fixed-variant": "#004493",
+                    "on-error": "#690005",
+                    "inverse-surface": "#e4e2e4",
+                    "surface-container": "#1f1f21",
+                    "tertiary-fixed": "#70ff76",
+                    "on-primary": "#002e69"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "24px",
+                    "gutter": "12px",
+                    "stack-sm": "8px",
+                    "margin-main": "20px",
+                    "unit": "4px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "display": ["Inter"],
+                    "subhead": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "mono-data": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline": ["Inter"]
+            },
+            "fontSize": {
+                    "display": ["34px", {"lineHeight": "41px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "subhead": ["17px", {"lineHeight": "22px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "mono-data": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                    "body-sm": ["15px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["17px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #131315;
+            color: #e4e2e4;
+        }
+        .glass-card {
+            background: rgba(28, 28, 30, 0.7);
+            backdrop-filter: blur(12px);
+            border: 0.5px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-lg text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full z-50 bg-black/90 backdrop-blur-md border-b border-zinc-800 flex justify-between items-center h-14 px-5">
+<div class="flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-zinc-400 hover:opacity-80 transition-opacity active:scale-95 duration-200" data-icon="menu">menu</span>
+<h1 class="text-lg font-bold tracking-tight text-white font-sans antialiased text-base font-semibold">视频转音频</h1>
+</div>
+<span class="material-symbols-outlined text-zinc-400 hover:opacity-80 transition-opacity active:scale-95 duration-200" data-icon="settings">settings</span>
+</header>
+<main class="px-margin-main pt-stack-lg pb-32 max-w-2xl mx-auto space-y-stack-lg">
+<!-- Hero Section: Add Video Button -->
+<section class="w-full">
+<button class="w-full aspect-[16/9] glass-card rounded-xl flex flex-col items-center justify-center gap-stack-md group active:scale-[0.98] transition-transform duration-200 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/10 to-transparent opacity-50"></div>
+<div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center text-on-primary shadow-[0_0_20px_rgba(75,142,255,0.3)] group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="add" style="font-variation-settings: 'wght' 600;">add</span>
+</div>
+<div class="text-center z-10">
+<h2 class="font-subhead text-subhead text-white">添加视频</h2>
+<p class="font-body-sm text-body-sm text-outline mt-unit">支持 MP4, MOV, AVI 等格式</p>
+</div>
+</button>
+</section>
+<!-- Stats Grid (Bento Style) -->
+<section class="grid grid-cols-2 gap-stack-md">
+<div class="glass-card p-stack-md rounded-xl space-y-unit">
+<p class="font-label-caps text-label-caps text-outline uppercase">今日转换</p>
+<div class="flex items-baseline gap-unit">
+<span class="font-display text-display text-primary">12</span>
+<span class="font-body-sm text-body-sm text-outline">文件</span>
+</div>
+</div>
+<div class="glass-card p-stack-md rounded-xl space-y-unit">
+<p class="font-label-caps text-label-caps text-outline uppercase">存储占用</p>
+<div class="flex items-baseline gap-unit">
+<span class="font-display text-display text-tertiary">1.2</span>
+<span class="font-body-sm text-body-sm text-outline">GB</span>
+</div>
+</div>
+</section>
+<!-- Recent Imports List -->
+<section class="space-y-stack-md">
+<div class="flex justify-between items-center px-unit">
+<h3 class="font-headline text-headline text-white">最近导入</h3>
+<button class="font-body-sm text-body-sm text-primary hover:underline">查看全部</button>
+</div>
+<div class="space-y-stack-sm">
+<!-- Item 1 -->
+<div class="glass-card p-stack-sm rounded-lg flex items-center gap-stack-md group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="relative w-20 h-14 rounded overflow-hidden flex-shrink-0">
+<img alt="Video Thumbnail" class="w-full h-full object-cover" data-alt="Cinematic close-up of a high-end camera lens reflecting city lights at night, moody professional atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtrV3LBKUL2VnzBSMEcl935vKmsSGZZj8yTK4uuqtc9kzcP4z-5wn_qdsAZv2hjgSGx_1f1eTywLh1WraWHIglv5DkuWx7wK9WJqkotQ76_T2FHF19m4giwTQSbfeGiv9LPmNk8EMgm5FQRgxot7YJ6Gp_rbdeWGbQVmQVq0gI2Ffg4YblT4I4ks6Dnb3yzVC_WNpwGe3iGpNbTSsyAeUi2fYwcehkNpvWvFkXhBo9xIIrAJI0tmFV7nFd1vAvPqFuyBMxJoVSWe4"/>
+<div class="absolute bottom-1 right-1 bg-black/60 backdrop-blur-sm px-1 rounded text-[10px] font-mono-data text-white">03:45</div>
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="font-body-lg text-body-lg text-white truncate">2024_年度总结_最终版.mp4</h4>
+<div class="flex items-center gap-stack-sm mt-unit">
+<span class="font-mono-data text-mono-data text-outline">1080P</span>
+<span class="w-1 h-1 rounded-full bg-outline/30"></span>
+<span class="font-mono-data text-mono-data text-outline">45.2 MB</span>
+</div>
+</div>
+<button class="p-stack-sm text-outline hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<!-- Item 2 -->
+<div class="glass-card p-stack-sm rounded-lg flex items-center gap-stack-md group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="relative w-20 h-14 rounded overflow-hidden flex-shrink-0">
+<img alt="Video Thumbnail" class="w-full h-full object-cover" data-alt="Abstract colorful light trails in a dark tunnel, long exposure photography, vibrant neon streaks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbXDJeeFbG8WoobOPAHCxe_1VFH55vBo3iuc1ifR-GaaSBq8n6iPdwvb8WFUcKLuoPq5zXEu4WdWKoB3StuzQmpu2_3YAadRIqMVSkqLkazGfzjgiO7s6OI8igI730sNUwgNonrw7Z2BzdR_0-BlVLXL93YDD03IXM6XGVFfozHztqjwKWnmgS2AuXLNsSmZraikodp_p2taPHWORptatIhaREx5N6nCOu7W2HXeVFG2iow9FoSWRPrlAVA1r2K1mtr-Mx2HmeJik"/>
+<div class="absolute bottom-1 right-1 bg-black/60 backdrop-blur-sm px-1 rounded text-[10px] font-mono-data text-white">12:20</div>
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="font-body-lg text-body-lg text-white truncate">采访录音_北京车展.mov</h4>
+<div class="flex items-center gap-stack-sm mt-unit">
+<span class="font-mono-data text-mono-data text-outline">4K</span>
+<span class="w-1 h-1 rounded-full bg-outline/30"></span>
+<span class="font-mono-data text-mono-data text-outline">1.2 GB</span>
+</div>
+</div>
+<button class="p-stack-sm text-outline hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<!-- Item 3 -->
+<div class="glass-card p-stack-sm rounded-lg flex items-center gap-stack-md group cursor-pointer hover:bg-surface-container-high transition-colors opacity-75">
+<div class="relative w-20 h-14 rounded overflow-hidden flex-shrink-0">
+<img alt="Video Thumbnail" class="w-full h-full object-cover" data-alt="Vintage microphone in a dark professional recording studio with soft bokeh background lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnQnt6k7-kItk2PitAx0BIwbyHl4kP_abgNIatpk4h872Q0nt1eFwur_Ahe4EDeYw_6luLos8S0orAOjSFn5JWFM4rSI8-Og-OFgDKwxIsjdLb-MW54W1WTbCh1OD5SBqx2z_OgPx7agOIFqhxXCD_7WBFkMl7QvODJXY18rY1b3xv4jVXOzJimMdCemuRCvsCMlozF4o8L8VJz9EwRRna-vj2rNWqeruYDX8MWPUKBA_dqBJIJowxeHYC8lR3N2T85W094eooseY"/>
+<div class="absolute bottom-1 right-1 bg-black/60 backdrop-blur-sm px-1 rounded text-[10px] font-mono-data text-white">01:15</div>
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="font-body-lg text-body-lg text-white truncate">BGM_剪辑素材_03.mp4</h4>
+<div class="flex items-center gap-stack-sm mt-unit">
+<span class="font-mono-data text-mono-data text-outline">720P</span>
+<span class="w-1 h-1 rounded-full bg-outline/30"></span>
+<span class="font-mono-data text-mono-data text-outline">12.8 MB</span>
+</div>
+</div>
+<button class="p-stack-sm text-outline hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-black/90 backdrop-blur-md border-t border-zinc-800 flex justify-around items-center h-16 px-2">
+<!-- Active Tab: 转换 -->
+<a class="flex flex-col items-center justify-center text-blue-500 hover:text-zinc-300 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="transform" style="font-variation-settings: 'FILL' 1;">transform</span>
+<span class="text-[10px] font-medium tracking-wide">转换</span>
+</a>
+<!-- Inactive Tab: 媒体库 -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="library_music">library_music</span>
+<span class="text-[10px] font-medium tracking-wide">媒体库</span>
+</a>
+<!-- Inactive Tab: 工具/设置 (Contextual mapping to 3rd item) -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="construction">construction</span>
+<span class="text-[10px] font-medium tracking-wide">工具</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#adc6ff",
+                    "on-surface": "#e4e2e4",
+                    "on-secondary-fixed-variant": "#332dbc",
+                    "on-tertiary-fixed-variant": "#005313",
+                    "on-error": "#690005",
+                    "error": "#ffb4ab",
+                    "surface": "#131315",
+                    "on-secondary": "#1800a7",
+                    "on-primary-fixed-variant": "#004493",
+                    "on-primary-container": "#00285c",
+                    "surface-variant": "#353437",
+                    "inverse-on-surface": "#303032",
+                    "on-error-container": "#ffdad6",
+                    "tertiary": "#42e355",
+                    "surface-bright": "#39393b",
+                    "on-secondary-fixed": "#0c006b",
+                    "surface-container-high": "#2a2a2c",
+                    "background": "#131315",
+                    "secondary": "#c2c1ff",
+                    "inverse-surface": "#e4e2e4",
+                    "on-background": "#e4e2e4",
+                    "on-surface-variant": "#c1c6d7",
+                    "primary-fixed": "#d8e2ff",
+                    "error-container": "#93000a",
+                    "surface-tint": "#adc6ff",
+                    "surface-container-low": "#1b1b1d",
+                    "secondary-fixed": "#e2dfff",
+                    "tertiary-fixed": "#70ff76",
+                    "primary-container": "#4b8eff",
+                    "surface-container": "#1f1f21",
+                    "secondary-fixed-dim": "#c2c1ff",
+                    "on-secondary-container": "#b1b1ff",
+                    "secondary-container": "#3630bf",
+                    "on-primary-fixed": "#001a41",
+                    "inverse-primary": "#005bc1",
+                    "surface-container-lowest": "#0e0e10",
+                    "tertiary-container": "#00a82f",
+                    "on-tertiary-container": "#003208",
+                    "outline": "#8b90a0",
+                    "surface-dim": "#131315",
+                    "tertiary-fixed-dim": "#42e355",
+                    "on-primary": "#002e69",
+                    "primary-fixed-dim": "#adc6ff",
+                    "outline-variant": "#414755",
+                    "on-tertiary": "#00390a",
+                    "surface-container-highest": "#353437",
+                    "on-tertiary-fixed": "#002204"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "12px",
+                    "stack-md": "16px",
+                    "unit": "4px",
+                    "stack-lg": "24px",
+                    "stack-sm": "8px",
+                    "margin-main": "20px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "display": ["Inter"],
+                    "headline": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "mono-data": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "subhead": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["15px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display": ["34px", {"lineHeight": "41px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "mono-data": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                    "body-lg": ["17px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "subhead": ["17px", {"lineHeight": "22px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { background-color: #000000; -webkit-font-smoothing: antialiased; }
+        .glass-panel { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .safe-pb { padding-bottom: env(safe-area-inset-bottom); }
+        .safe-pt { padding-top: env(safe-area-inset-top); }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #353437; border-radius: 10px; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface font-body-sm selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-5 h-14 w-full z-50 bg-black/80 backdrop-blur-md docked full-width top-0 sticky border-b border-white/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-500 active:scale-95 transition-transform" data-icon="settings_input_component">settings_input_component</span>
+<h1 class="text-blue-500 font-bold text-xl tracking-tighter">Converter</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant active:scale-95 transition-transform">
+<img class="w-full h-full object-cover" data-alt="professional male portrait with neutral lighting on a clean dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3W8h6lIQLG6RjDDmD7C_WMOk4ynvVWwz6kB6Zij87DC1WqbMiYBVAD27kxFOgRnyilunphL_sa21j-dRf8r7JZ2wYxmjr7nNrp0hRmflf5-N88rXisKWLMWqpd0GJwDWWznzhWqCdx6WVBao24AGXUH3tIA4hzOGUPOSgHHUfnuzYAw-1RFeEtTIv0L0hsLFwxzlOWig_7iOOwYy7IrdOoWcfh7k-sRaBqr0-cEEdlxk5J7yCv5fmmTFhhqGkko4uIDnst4_ufGM"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="min-h-screen pt-4 px-margin-main pb-[100px]">
+<!-- Search & Filter Cluster -->
+<div class="mb-stack-lg flex flex-col gap-stack-md">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-display text-display text-on-surface">Library</h2>
+<p class="font-body-sm text-on-surface-variant">24 Items converted</p>
+</div>
+<button class="bg-surface-variant p-2 rounded-lg hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined block" data-icon="sort">sort</span>
+</button>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl pl-10 py-3 text-body-sm focus:ring-1 focus:ring-primary placeholder:text-outline-variant" placeholder="Search audio files..." type="text"/>
+</div>
+</div>
+<!-- Bento Grid Stats (Optional Premium Pattern) -->
+<div class="grid grid-cols-2 gap-gutter mb-stack-lg">
+<div class="bg-surface-container p-stack-md rounded-xl border border-white/5">
+<span class="material-symbols-outlined text-primary mb-2 block" data-icon="storage">storage</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant block uppercase tracking-wider">Storage</span>
+<span class="font-subhead text-subhead">1.2 GB</span>
+</div>
+<div class="bg-surface-container p-stack-md rounded-xl border border-white/5">
+<span class="material-symbols-outlined text-tertiary mb-2 block" data-icon="check_circle">check_circle</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant block uppercase tracking-wider">Converted</span>
+<span class="font-subhead text-subhead">128 Total</span>
+</div>
+</div>
+<!-- Audio List -->
+<div class="flex flex-col gap-stack-md">
+<!-- File Card 1 -->
+<div class="bg-surface-container-high rounded-xl p-stack-md border border-white/5 flex items-center gap-4 active:scale-[0.98] transition-transform">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-primary" data-icon="audio_file">audio_file</span>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-tertiary border-2 border-surface-container-high"></div>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-subhead text-subhead truncate">Interview_Recording_01.mp3</h3>
+<div class="flex items-center gap-3 mt-1">
+<span class="font-mono-data text-mono-data text-outline">12:45</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-mono-data text-mono-data text-outline">Oct 24</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-mono-data text-mono-data text-outline">8.4 MB</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-variant hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-outline" data-icon="share">share</span>
+</button>
+</div>
+</div>
+<!-- File Card 2 -->
+<div class="bg-surface-container-high rounded-xl p-stack-md border border-white/5 flex items-center gap-4 active:scale-[0.98] transition-transform">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-secondary" data-icon="music_note">music_note</span>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-tertiary border-2 border-surface-container-high"></div>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-subhead text-subhead truncate">Summer_Vibes_Remix_Final.wav</h3>
+<div class="flex items-center gap-3 mt-1">
+<span class="font-mono-data text-mono-data text-outline">03:22</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-mono-data text-mono-data text-outline">Oct 22</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-mono-data text-mono-data text-outline">34.1 MB</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-variant hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-outline" data-icon="share">share</span>
+</button>
+</div>
+</div>
+<!-- File Card 3 (Queued/Processing State) -->
+<div class="bg-surface-container-high rounded-xl p-stack-md border border-white/5 flex items-center gap-4 opacity-70">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex items-center justify-center relative overflow-hidden">
+<div class="absolute bottom-0 left-0 h-1 bg-primary w-2/3"></div>
+<span class="material-symbols-outlined text-outline" data-icon="sync">sync</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-subhead text-subhead truncate italic">Podcast_Ep12_Exporting...</h3>
+<div class="flex items-center gap-3 mt-1">
+<span class="font-mono-data text-mono-data text-primary">Converting 64%</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-error/10 text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<!-- File Card 4 -->
+<div class="bg-surface-container-high rounded-xl p-stack-md border border-white/5 flex items-center gap-4 active:scale-[0.98] transition-transform">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-primary" data-icon="description">description</span>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-tertiary border-2 border-surface-container-high"></div>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-subhead text-subhead truncate">Lecture_Notes_Math.m4a</h3>
+<div class="flex items-center gap-3 mt-1">
+<span class="font-mono-data text-mono-data text-outline">58:10</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-mono-data text-mono-data text-outline">Oct 19</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-mono-data text-mono-data text-outline">42.2 MB</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-variant hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-outline" data-icon="share">share</span>
+</button>
+</div>
+</div>
+<!-- Decorative Image Card (High End UI Pattern) -->
+<div class="relative h-32 rounded-xl overflow-hidden group mt-stack-md">
+<img class="w-full h-full object-cover brightness-50 group-hover:scale-105 transition-transform duration-700" data-alt="professional recording studio with high-end microphones and soundproof panels in atmospheric low lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6pIE7SzfWhe0BDmE_fIkmTrNaJzYtOvv_wm3BzHOeUj2bjsXZG3XM8kovV-Kyd0qcwtkeGvZY142mTi_2i9giXXFzXq3ZV-pz4OvtEPRqNJrbCUeemJyWGsGp5bKDyiy1mSEMYkicc-xBc4dRhad5RXlCj1y10ogBjP4Qww2gXAXRwh7YOZBtyPsR-tnMkr6oVTpL9Oq3_-gOXvy0wCGcepNpHG4DMJkQWKRxqdJ3Qq6o5-aaE_Y8JbCf7Zrf0wwmKpcotLQr3q4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent p-stack-md flex flex-col justify-end">
+<p class="font-label-caps text-label-caps text-primary uppercase">SonicStream Tip</p>
+<p class="text-body-sm text-white font-medium">Higher bitrates ensure studio-quality conversion.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full h-[84px] pb-safe flex justify-around items-center z-50 bg-black/90 backdrop-blur-xl docked full-width bottom-0 border-t border-zinc-800">
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="movie_edit">movie_edit</span>
+<span class="font-inter text-[10px] font-medium tracking-wide uppercase mt-1">Convert</span>
+</a>
+<a class="flex flex-col items-center justify-center text-blue-500 fill-current active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="library_music" style="font-variation-settings: 'FILL' 1;">library_music</span>
+<span class="font-inter text-[10px] font-medium tracking-wide uppercase mt-1">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-300 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-inter text-[10px] font-medium tracking-wide uppercase mt-1">Settings</span>
+</a>
+</nav>
+</body></html>
