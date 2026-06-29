@@ -36,6 +36,10 @@
 
 /* Sort & Filter */
 "sortFilter.title" = "排序和筛选";
+"sortFilter.sort" = "排序方式...";
+"sortFilter.filter" = "格式过滤...";
+"sortFilter.sortBy" = "选择排序方式";
+"sortFilter.filterBy" = "选择格式过滤";
 "sort.dateDesc" = "最新优先";
 "sort.dateAsc" = "最旧优先";
 "sort.nameAsc" = "名称 (A-Z)";

@@ -27,8 +27,11 @@ class ConversionViewController: UIViewController, AVAudioPlayerDelegate {
     private var currentEQPreset: AudioProcessor.EQPreset = .balanced
     private var currentDRCEnabled: Bool = false
 
-    // MARK: - UI Components
+    private var targetFormatValueLabel: UILabel?
+    private var selectedFormat: AudioOutputFormat = .m4a
 
+    // MARK: - UI Components
+    
     private let scrollView = UIScrollView()
     private let contentView = UIView()
 
@@ -221,6 +224,15 @@ class ConversionViewController: UIViewController, AVAudioPlayerDelegate {
         self.fileSize = fileSize
         self.duration = duration
         super.init(nibName: nil, bundle: nil)
+        
+        let ext = audioURL.pathExtension.lowercased()
+        if ext == "mp3" {
+            self.selectedFormat = .mp3
+        } else if ext == "wav" {
+            self.selectedFormat = .wav
+        } else {
+            self.selectedFormat = .m4a
+        }
     }
 
     required init?(coder: NSCoder) {
@@ -505,14 +517,19 @@ class ConversionViewController: UIViewController, AVAudioPlayerDelegate {
         let rows = [
             ("conversion.currentSampleRate".localized, "48 kHz"),
             ("conversion.bitrate".localized, "320 kbps"),
-            ("conversion.targetFormat".localized, "M4A (AAC)")
+            ("conversion.targetFormat".localized, selectedFormat.displayName)
         ]
 
         var previousView: UIView?
 
         for (index, row) in rows.enumerated() {
-            let rowContainer = createMetaRow(title: row.0, value: row.1, isLast: index == rows.count - 1)
+            let result = createMetaRow(title: row.0, value: row.1, isLast: index == rows.count - 1)
+            let rowContainer = result.view
             metaCard.addSubview(rowContainer)
+
+            if index == 2 {
+                self.targetFormatValueLabel = result.valueLabel
+            }
 
             rowContainer.snp.makeConstraints { make in
                 make.leading.trailing.equalToSuperview().inset(16)
@@ -530,7 +547,7 @@ class ConversionViewController: UIViewController, AVAudioPlayerDelegate {
         }
     }
 
-    private func createMetaRow(title: String, value: String, isLast: Bool) -> UIView {
+    private func createMetaRow(title: String, value: String, isLast: Bool) -> (view: UIView, valueLabel: UILabel) {
         let container = UIView()
 
         let titleLabel = UILabel()
@@ -581,7 +598,7 @@ class ConversionViewController: UIViewController, AVAudioPlayerDelegate {
             }
         }
 
-        return container
+        return (container, valueLabel)
     }
 
     private func setupActions() {
@@ -789,48 +806,129 @@ class ConversionViewController: UIViewController, AVAudioPlayerDelegate {
     }
 
     private func updateFormatSelection(_ format: String) {
-        // Update the format label in meta card
-        // This would require storing a reference to the format value label
+        targetFormatValueLabel?.text = format
+        if format.contains("MP3") {
+            selectedFormat = .mp3
+            targetFormatValueLabel?.textColor = AppColors.textPrimary
+            targetFormatValueLabel?.font = .monospacedDigitSystemFont(ofSize: 13, weight: .medium)
+        } else if format.contains("WAV") {
+            selectedFormat = .wav
+            targetFormatValueLabel?.textColor = AppColors.textPrimary
+            targetFormatValueLabel?.font = .monospacedDigitSystemFont(ofSize: 13, weight: .medium)
+        } else {
+            selectedFormat = .m4a
+            targetFormatValueLabel?.textColor = AppColors.success
+            targetFormatValueLabel?.font = .monospacedDigitSystemFont(ofSize: 13, weight: .bold)
+        }
     }
 
     @objc private func exportTapped() {
-        // Apply enhancements before export if any are set
-        if currentGain != 0 || currentEQPreset != .balanced || currentDRCEnabled {
-            exportWithEnhancements()
+        let originalExtension = audioURL.pathExtension.lowercased()
+        let targetExtension = selectedFormat.fileExtension.lowercased()
+        
+        let needsEnhancement = currentGain != 0 || currentEQPreset != .balanced || currentDRCEnabled
+        let needsTranscode = originalExtension != targetExtension
+        
+        if needsEnhancement {
+            exportWithEnhancementsAndTranscode()
+        } else if needsTranscode {
+            transcodeAndExport()
         } else {
-            // Direct export without processing
+            // Direct export of original file
             let activityVC = UIActivityViewController(activityItems: [audioURL], applicationActivities: nil)
             present(activityVC, animated: true)
         }
     }
 
-    private func exportWithEnhancements() {
+    private func exportWithEnhancementsAndTranscode() {
         let loadingAlert = UIAlertController(title: "common.processing".localized, message: "common.applying".localized, preferredStyle: .alert)
         present(loadingAlert, animated: true)
 
-        let outputName = "enhanced_\(UUID().uuidString).m4a"
-        let outputURL = FileManager.default.temporaryDirectory.appendingPathComponent(outputName)
+        // Step 1: Apply enhancements to temporary M4A file
+        let tempM4AName = "enhanced_temp_\(UUID().uuidString).m4a"
+        let tempM4AURL = FileManager.default.temporaryDirectory.appendingPathComponent(tempM4AName)
 
         audioProcessor.setGain(currentGain)
         audioProcessor.setEQPreset(currentEQPreset)
         audioProcessor.setDRCEnabled(currentDRCEnabled)
 
-        audioProcessor.processAndExport(inputURL: audioURL, outputURL: outputURL) { [weak self] result in
-            loadingAlert.dismiss(animated: true) {
-                switch result {
-                case .success(let url):
-                    let activityVC = UIActivityViewController(activityItems: [url], applicationActivities: nil)
-                    self?.present(activityVC, animated: true)
-                case .failure(let error):
-                    let errorAlert = UIAlertController(title: "common.exportFailed".localized, message: error.localizedDescription, preferredStyle: .alert)
-                    errorAlert.addAction(UIAlertAction(title: "common.ok".localized, style: .default))
-                    self?.present(errorAlert, animated: true)
+        audioProcessor.processAndExport(inputURL: audioURL, outputURL: tempM4AURL) { [weak self] result in
+            guard let self = self else {
+                loadingAlert.dismiss(animated: true)
+                return
+            }
+            
+            switch result {
+            case .success(let enhancedM4AURL):
+                if self.selectedFormat == .m4a {
+                    loadingAlert.dismiss(animated: true) {
+                        let activityVC = UIActivityViewController(activityItems: [enhancedM4AURL], applicationActivities: nil)
+                        self.present(activityVC, animated: true)
+                    }
+                } else {
+                    // Step 2: Transcode the enhanced M4A to the selected format
+                    let outputName = "enhanced_\(UUID().uuidString).\(self.selectedFormat.fileExtension)"
+                    let outputURL = FileManager.default.temporaryDirectory.appendingPathComponent(outputName)
+                    
+                    let processor = VideoProcessor()
+                    processor.setOutputFormat(self.selectedFormat)
+                    
+                    processor.convertVideoToAudio(inputURL: enhancedM4AURL, outputURL: outputURL) { [weak self] transcodeResult in
+                        // Clean up temp enhanced M4A
+                        try? FileManager.default.removeItem(at: enhancedM4AURL)
+                        
+                        DispatchQueue.main.async {
+                            loadingAlert.dismiss(animated: true) {
+                                switch transcodeResult {
+                                case .success(let finalURL):
+                                    let activityVC = UIActivityViewController(activityItems: [finalURL], applicationActivities: nil)
+                                    self?.present(activityVC, animated: true)
+                                case .failure(let error):
+                                    self?.showErrorAlert(error.localizedDescription)
+                                }
+                            }
+                        }
+                    }
+                }
+                
+            case .failure(let error):
+                loadingAlert.dismiss(animated: true) {
+                    self.showErrorAlert(error.localizedDescription)
                 }
             }
         }
     }
 
-    // MARK: - UI Updates
+    private func transcodeAndExport() {
+        let loadingAlert = UIAlertController(title: "common.processing".localized, message: "common.applying".localized, preferredStyle: .alert)
+        present(loadingAlert, animated: true)
+        
+        let outputName = "transcoded_\(UUID().uuidString).\(selectedFormat.fileExtension)"
+        let outputURL = FileManager.default.temporaryDirectory.appendingPathComponent(outputName)
+        
+        let processor = VideoProcessor()
+        processor.setOutputFormat(selectedFormat)
+        
+        processor.convertVideoToAudio(inputURL: audioURL, outputURL: outputURL) { [weak self] result in
+            DispatchQueue.main.async {
+                loadingAlert.dismiss(animated: true) {
+                    switch result {
+                    case .success(let finalURL):
+                        let activityVC = UIActivityViewController(activityItems: [finalURL], applicationActivities: nil)
+                        self?.present(activityVC, animated: true)
+                    case .failure(let error):
+                        self?.showErrorAlert(error.localizedDescription)
+                    }
+                }
+            }
+        }
+    }
+
+    private func showErrorAlert(_ message: String) {
+        let errorAlert = UIAlertController(title: "common.exportFailed".localized, message: message, preferredStyle: .alert)
+        errorAlert.addAction(UIAlertAction(title: "common.ok".localized, style: .default))
+        present(errorAlert, animated: true)
+    }
 
     private func updateUI() {
         fileNameLabel.text = fileName

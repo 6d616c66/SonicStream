@@ -13,8 +13,7 @@ class ConversionProgressViewController: UIViewController {
     
     // MARK: - Properties
     private var inputURL: URL
-    private var exportSession: AVAssetExportSession?
-    private var progressTimer: Timer?
+    private let videoProcessor = VideoProcessor()
     private var isPaused = false
     private var selectedFormat: AudioOutputFormat = .m4a
     
@@ -155,6 +154,15 @@ class ConversionProgressViewController: UIViewController {
     // MARK: - Init
     init(inputURL: URL) {
         self.inputURL = inputURL
+        // Map SettingsManager.shared.defaultFormat to selectedFormat
+        switch SettingsManager.shared.defaultFormat {
+        case .mp3:
+            self.selectedFormat = .mp3
+        case .aac:
+            self.selectedFormat = .m4a
+        case .wav:
+            self.selectedFormat = .wav
+        }
         super.init(nibName: nil, bundle: nil)
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
@@ -170,7 +178,6 @@ class ConversionProgressViewController: UIViewController {
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        progressTimer?.invalidate()
     }
     
     // MARK: - UI Setup
@@ -328,41 +335,32 @@ class ConversionProgressViewController: UIViewController {
     // MARK: - Conversion
     private func startConversion() {
         startTime = Date()
-        let asset = AVAsset(url: inputURL)
-
-        guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetAppleM4A) else {
-            showError("converter.failed".localized)
-            return
-        }
-
+        
         let outputName = "output_\(UUID().uuidString).\(selectedFormat.fileExtension)"
         let outputURL = FileManager.default.temporaryDirectory.appendingPathComponent(outputName)
-
-        session.outputURL = outputURL
-        session.outputFileType = selectedFormat.outputFileType
-        self.exportSession = session
 
         formatLabel.text = selectedFormat.displayName
         bitrateLabel.text = "→ \(SettingsManager.shared.audioQuality.rawValue)"
 
-        session.exportAsynchronously { [weak self] in
+        videoProcessor.setOutputFormat(selectedFormat)
+        videoProcessor.convertVideoToAudio(inputURL: inputURL, outputURL: outputURL, progressHandler: { [weak self] progress in
             DispatchQueue.main.async {
-                self?.progressTimer?.invalidate()
-                switch session.status {
-                case .completed:
-                    self?.handleCompletion(outputURL: outputURL)
-                case .failed:
-                    self?.showError(session.error?.localizedDescription ?? "common.exportFailed".localized)
-                case .cancelled:
-                    self?.onConversionCancelled?()
-                    self?.navigationController?.popViewController(animated: true)
-                default: break
+                self?.updateProgress(progress)
+            }
+        }) { [weak self] result in
+            DispatchQueue.main.async {
+                switch result {
+                case .success(let finalURL):
+                    self?.handleCompletion(outputURL: finalURL)
+                case .failure(let error):
+                    if (error as NSError).code == -99 {
+                        self?.onConversionCancelled?()
+                        self?.navigationController?.popViewController(animated: true)
+                    } else {
+                        self?.showError(error.localizedDescription)
+                    }
                 }
             }
-        }
-
-        progressTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
-            self?.updateProgress()
         }
     }
 
@@ -370,9 +368,7 @@ class ConversionProgressViewController: UIViewController {
         self.selectedFormat = format
     }
     
-    private func updateProgress() {
-        guard let session = exportSession else { return }
-        let progress = session.progress
+    private func updateProgress(_ progress: Float) {
         percentLabel.text = "\(Int(progress * 100))%"
         progressBar.progress = progress
         
@@ -478,9 +474,7 @@ class ConversionProgressViewController: UIViewController {
     @objc private func cancelTapped() {
         let alert = UIAlertController(title: "progress.cancelConversion".localized, message: "progress.cancelConfirm".localized, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "progress.cancelConversion".localized, style: .destructive) { [weak self] _ in
-            self?.exportSession?.cancelExport()
-            self?.onConversionCancelled?()
-            self?.navigationController?.popViewController(animated: true)
+            self?.videoProcessor.cancel()
         })
         alert.addAction(UIAlertAction(title: "progress.continue".localized, style: .cancel))
         present(alert, animated: true)

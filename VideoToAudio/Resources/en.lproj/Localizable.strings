@@ -36,6 +36,10 @@
 
 /* Sort & Filter */
 "sortFilter.title" = "Sort & Filter";
+"sortFilter.sort" = "Sort By...";
+"sortFilter.filter" = "Filter by Format...";
+"sortFilter.sortBy" = "Select Sort Option";
+"sortFilter.filterBy" = "Select Format Filter";
 "sort.dateDesc" = "Newest First";
 "sort.dateAsc" = "Oldest First";
 "sort.nameAsc" = "Name (A-Z)";

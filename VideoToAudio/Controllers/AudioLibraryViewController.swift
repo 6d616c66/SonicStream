@@ -134,9 +134,13 @@ class AudioLibraryViewController: UIViewController {
     private func reloadData() {
         allRecords = viewModel.getRecentRecords()
         applyFilterAndSort()
-        headerSubtitle.text = "\(filteredRecords.count) \(filteredRecords.count == 1 ? "library.items".localized : "library.items".localized)"
         storageCard.valueLabel.text = viewModel.getTotalStorageStats()
         convertedCard.valueLabel.text = "\(allRecords.count)"
+        updateFilteredListUI()
+    }
+
+    private func updateFilteredListUI() {
+        headerSubtitle.text = "\(filteredRecords.count) \(filteredRecords.count == 1 ? "library.items".localized : "library.items".localized)"
         tableView.reloadData()
 
         // Update tableView height based on content
@@ -148,9 +152,16 @@ class AudioLibraryViewController: UIViewController {
     }
 
     private func applyFilterAndSort() {
-        // Apply filter
         var records = allRecords
 
+        // 1. Apply search query first
+        if let searchText = searchBar.text, !searchText.isEmpty {
+            records = records.filter {
+                ($0.fileName ?? "").localizedCaseInsensitiveContains(searchText)
+            }
+        }
+
+        // 2. Apply filter
         switch currentFilterOption {
         case .all:
             break
@@ -162,7 +173,7 @@ class AudioLibraryViewController: UIViewController {
             records = filterRecordsByExtension(records, ext: "wav")
         }
 
-        // Apply sort
+        // 3. Apply sort
         switch currentSortOption {
         case .dateDesc:
             records.sort { ($0.importDate ?? Date.distantPast) > ($1.importDate ?? Date.distantPast) }
@@ -190,25 +201,60 @@ class AudioLibraryViewController: UIViewController {
     @objc private func filterButtonTapped() {
         let alert = UIAlertController(title: "sortFilter.title".localized, message: nil, preferredStyle: .actionSheet)
 
-        // Sort options
+        // Option 1: Sort
+        alert.addAction(UIAlertAction(title: "sortFilter.sort".localized, style: .default) { [weak self] _ in
+            self?.showSortOptions()
+        })
+
+        // Option 2: Filter
+        alert.addAction(UIAlertAction(title: "sortFilter.filter".localized, style: .default) { [weak self] _ in
+            self?.showFilterOptions()
+        })
+
+        alert.addAction(UIAlertAction(title: "common.cancel".localized, style: .cancel))
+
+        if let popover = alert.popoverPresentationController {
+            popover.sourceView = filterButton
+            popover.sourceRect = filterButton.bounds
+        }
+
+        present(alert, animated: true)
+    }
+
+    private func showSortOptions() {
+        let alert = UIAlertController(title: "sortFilter.sortBy".localized, message: nil, preferredStyle: .actionSheet)
+
         for option in SortOption.allCases {
             let action = UIAlertAction(title: option.title + (option == currentSortOption ? " ✓" : ""), style: .default) { [weak self] _ in
                 self?.currentSortOption = option
-                self?.applyFilterAndSort()
-                self?.tableView.reloadData()
-                // Update tableView height based on filtered content
-                let rowHeight: CGFloat = 80
-                self?.tableView.snp.updateConstraints {
-                    $0.height.equalTo(CGFloat(max(self?.filteredRecords.count ?? 1, 1)) * rowHeight)
-                }
-                self?.view.layoutIfNeeded()
+                self?.reloadData()
             }
             alert.addAction(action)
         }
 
         alert.addAction(UIAlertAction(title: "common.cancel".localized, style: .cancel))
 
-        // Show as popover on iPad
+        if let popover = alert.popoverPresentationController {
+            popover.sourceView = filterButton
+            popover.sourceRect = filterButton.bounds
+        }
+
+        present(alert, animated: true)
+    }
+
+    private func showFilterOptions() {
+        let alert = UIAlertController(title: "sortFilter.filterBy".localized, message: nil, preferredStyle: .actionSheet)
+
+        for option in FilterOption.allCases {
+            let action = UIAlertAction(title: option.title + (option == currentFilterOption ? " ✓" : ""), style: .default) { [weak self] _ in
+                self?.currentFilterOption = option
+                self?.reloadData()
+            }
+            alert.addAction(action)
+        }
+
+        alert.addAction(UIAlertAction(title: "common.cancel".localized, style: .cancel))
+
         if let popover = alert.popoverPresentationController {
             popover.sourceView = filterButton
             popover.sourceRect = filterButton.bounds
@@ -481,20 +527,8 @@ extension AudioLibraryViewController: UITableViewDataSource, UITableViewDelegate
 // MARK: - Search
 extension AudioLibraryViewController: UISearchBarDelegate {
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
-        if searchText.isEmpty {
-            filteredRecords = allRecords
-        } else {
-            filteredRecords = allRecords.filter {
-                ($0.fileName ?? "").localizedCaseInsensitiveContains(searchText)
-            }
-        }
-        tableView.reloadData()
-        // Update tableView height based on filtered content
-        let rowHeight: CGFloat = 80
-        tableView.snp.updateConstraints {
-            $0.height.equalTo(CGFloat(max(filteredRecords.count, 1)) * rowHeight)
-        }
-        view.layoutIfNeeded()
+        applyFilterAndSort()
+        updateFilteredListUI()
     }
     
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {

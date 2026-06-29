@@ -29,7 +29,7 @@ class AudioEnhancementView: UIView {
     }()
     private let titleLabel: UILabel = {
         let l = UILabel()
-        l.text = "声音增强"
+        l.text = "enhancement.title".localized
         l.font = .systemFont(ofSize: 17, weight: .semibold)
         l.textColor = AppColors.textPrimary
         return l
@@ -47,14 +47,14 @@ class AudioEnhancementView: UIView {
     // Gain
     private let gainTitleLabel: UILabel = {
         let l = UILabel()
-        l.text = "增益调节 (Gain)"
+        l.text = "enhancement.gain".localized
         l.font = .systemFont(ofSize: 15, weight: .regular)
         l.textColor = AppColors.textSecondary
         return l
     }()
     private let gainValueLabel: UILabel = {
         let l = UILabel()
-        l.text = "+3.5 dB"
+        l.text = "0.0 dB"
         l.font = .monospacedDigitSystemFont(ofSize: 15, weight: .semibold)
         l.textColor = AppColors.textPrimary
         l.textAlignment = .right
@@ -64,7 +64,7 @@ class AudioEnhancementView: UIView {
         let s = UISlider()
         s.minimumValue = -10
         s.maximumValue = 10
-        s.value = 3.5
+        s.value = 0.0
         s.minimumTrackTintColor = AppColors.primary
         s.maximumTrackTintColor = AppColors.surfaceContainerHigh
         return s
@@ -73,26 +73,26 @@ class AudioEnhancementView: UIView {
     // EQ Presets
     private let eqTitleLabel: UILabel = {
         let l = UILabel()
-        l.text = "均衡器预设"
+        l.text = "enhancement.eq".localized
         l.font = .systemFont(ofSize: 15, weight: .regular)
         l.textColor = AppColors.textSecondary
         return l
     }()
     private let eqStack = UIStackView()
     private var eqButtons: [UIButton] = []
-    private var selectedEQ = 0
+    private var selectedEQ = 2
     
     // Dynamic Range
     private let drcTitleLabel: UILabel = {
         let l = UILabel()
-        l.text = "动态范围压缩"
+        l.text = "enhancement.drc".localized
         l.font = .systemFont(ofSize: 15, weight: .regular)
         l.textColor = AppColors.textPrimary
         return l
     }()
     private let drcSubLabel: UILabel = {
         let l = UILabel()
-        l.text = "平衡音量峰值，使声音更统一"
+        l.text = "enhancement.drcDesc".localized
         l.font = .systemFont(ofSize: 13, weight: .regular)
         l.textColor = AppColors.textSecondary
         return l
@@ -172,7 +172,7 @@ class AudioEnhancementView: UIView {
         eqStack.spacing = 8
         eqStack.distribution = .fillEqually
         
-        let presets = ["低音增强", "清晰人声", "平衡"]
+        let presets = ["enhancement.bassBoost".localized, "enhancement.clearVoice".localized, "enhancement.balanced".localized]
         for (i, name) in presets.enumerated() {
             let btn = UIButton(type: .system)
             btn.setTitle(name, for: .normal)
